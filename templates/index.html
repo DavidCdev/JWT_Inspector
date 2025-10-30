@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>JWT Inspector</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>JWT Inspector</h1>
+  {% if user %}
+    <p>Signed in as <strong>{{ user.get('name') or user.get('preferred_username') or user.get('email') }}</strong></p>
+    <p><a href="/inspect">Inspect Tokens</a> • <a href="/diag">Diagnostics</a> • <a href="/logout">Logout</a></p>
+  {% else %}
+    <p>You are not signed in.</p>
+    <p><a href="/login">Login with Microsoft Entra ID (OIDC + PKCE)</a></p>
+    <p><a href="/diag">Diagnostics</a></p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Token Inspection</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Token Inspection</h1>
+  <p><a href="/">Home</a> • <a href="/diag">Diagnostics</a> • <a href="/logout">Logout</a></p>
+
+  <h2>ID Token</h2>
+  {% if decoded.id_token %}
+    <pre>{{ decoded.id_token | tojson(indent=2) }}</pre>
+    <h3>Verification</h3>
+    <pre>{{ verify.id_token | tojson(indent=2) }}</pre>
+  {% else %}
+    <p>No ID token present.</p>
+  {% endif %}
+
+  <h2>Access Token</h2>
+  {% if decoded.access_token %}
+    <pre>{{ decoded.access_token | tojson(indent=2) }}</pre>
+    <h3>Verification</h3>
+    <pre>{{ verify.access_token | tojson(indent=2) }}</pre>
+  {% else %}
+    <p>No access token present.</p>
+  {% endif %}
+
+  <h2>Optional Claim Checks</h2>
+  <ul>
+    <li><strong>email:</strong> {{ optional.email or 'NOT PRESENT' }}</li>
+    <li><strong>groups:</strong> {{ optional.groups or 'NOT PRESENT' }}</li>
+    <li><strong>upn:</strong> {{ optional.upn or 'NOT PRESENT' }}</li>
+  </ul>
+
+  <h2>Advice</h2>
+  <p>If you see signature verification errors, check the <code>CLIENT_ID</code> and that the issuer in the discovery document matches the token's <code>iss</code> claim.</p>
+
+</body>
+</html>

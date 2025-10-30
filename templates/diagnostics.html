@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Diagnostics</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Diagnostics</h1>
+  <p><a href="/">Home</a></p>
+
+  <ul>
+    {% for name, ok, msg in results %}
+      <li>
+        <strong>{{ name }}</strong> — {% if ok %}<span style="color:green;">OK</span>{% else %}<span style="color:red;">FAIL</span>{% endif %}
+        <div>{{ msg }}</div>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <h2>Troubleshooting tips</h2>
+  <ul>
+    <li>Login loops: check cookies and state mismatch messages. Ensure the browser sends cookies (SameSite/Secure).</li>
+    <li>Redirect URI: must match exactly what is configured in the app registration.</li>
+    <li>JWKS: if JWKS can't be fetched, check outbound network access or URL correctness.</li>
+  </ul>
+</body>
+</html>

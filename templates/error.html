@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Error</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Error</h1>
+  <p style="color:darkred;"><strong>{{ error }}</strong></p>
+
+  <h2>Quick checks</h2>
+  <ul>
+    <li>Ensure your <code>CLIENT_ID</code> and <code>REDIRECT_URI</code> are correct.</li>
+    <li>If you see "Invalid state", your browser might be blocking cookies or the app lost the session.</li>
+    <li>For CORS issues when calling APIs from JS, enable appropriate CORS headers on the API.</li>
+  </ul>
+  <p><a href="/diag">Run Diagnostics</a> • <a href="/">Home</a></p>
+</body>
+</html>
